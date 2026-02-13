@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Les Héritiers du Vide</title>
+<style>
+body { background:black; color:white; text-align:center; }
+.lane { border:2px solid white; width:30%; height:200px; display:inline-block; margin:10px;}
+.card { width:80px; cursor:pointer;}
+</style>
+</head>
+
+<body>
+
+<h1>Les Héritiers du Vide</h1>
+
+<div class="lane" onclick="placeCard(this)">Terrain 1</div>
+<div class="lane" onclick="placeCard(this)">Terrain 2</div>
+<div class="lane" onclick="placeCard(this)">Terrain 3</div>
+
+<br><br>
+
+<img src="assets/arlequin.png" class="card" onclick="selectCard(this)">
+
+<script>
+
+let selectedCard = null;
+
+function selectCard(card){
+  selectedCard = card.cloneNode(true);
+}
+
+function placeCard(lane){
+  if(selectedCard){
+     lane.appendChild(selectedCard.cloneNode(true));
+  }
+}
+
+</script>
+
+</body>
+</html>
